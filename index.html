@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-font-size="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神話と聖書の書庫 | 旧約・新約聖書・ギリシャ・北欧・エジプト神話のわかりやすい要約事典</title>
+  <meta name="description" content="旧約聖書・新約聖書・ギリシャ神話・北欧神話・エジプト神話・メソポタミア・ケルト・日本神話まで全30篇を30秒要点と章立て要約でわかりやすく解説。人物辞典、神話クロス比較、タイムライン、教養クイズも収録。">
+  <meta name="theme-color" content="#f8f4eb">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="神話と聖書の書庫 — Myth & Bible Compendium">
+  <meta property="og:description" content="聖書からギリシャ・北欧・エジプト・メソポタミア・ケルト・日本神話まで。人類の物語を30秒要点と物語要約・比較マトリクスで楽しく学べるWebアーカイブ。">
+  <meta property="og:image" content="https://pg-darksan.github.io/myth-bible/assets/images/hero-archive.jpg">
+  <meta property="og:url" content="https://pg-darksan.github.io/myth-bible/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "神話と聖書の書庫 — Myth & Bible Compendium",
+    "url": "https://pg-darksan.github.io/myth-bible/",
+    "inLanguage": "ja",
+    "description": "旧約・新約聖書、ギリシャ神話、北欧神話、エジプト神話、メソポタミア・ケルト・日本神話の物語・人物・共通モチーフをわかりやすく要約したWebサイト。"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#stories" class="brand" id="brand-home" aria-label="神話と聖書の書庫 トップへ">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-title">神話と聖書の書庫</span>
+          <span class="brand-subtitle">Myth &amp; Bible Compendium</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <button type="button" class="nav-btn is-active" data-view="stories" id="nav-stories">物語ライブラリ</button>
+        <button type="button" class="nav-btn" data-view="figures" id="nav-figures">神々・人物辞典</button>
+        <button type="button" class="nav-btn" data-view="compare" id="nav-compare">神話クロス比較</button>
+        <button type="button" class="nav-btn" data-view="guide" id="nav-guide">入門ガイド・クイズ</button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="progress-pill" id="reading-progress-pill" title="読了した物語の数">
+          <span>読了</span>
+          <strong id="read-count">0</strong>/<span id="total-count">30</span>
+        </div>
+        <button type="button" class="icon-btn" id="font-size-toggle" title="本文の文字サイズを切り替え" aria-label="文字サイズ切替">
+          文字: 中
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" title="ライト / 書斎ダーク切替" aria-label="テーマ切替">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile scrollable tab bar -->
+    <nav class="mobile-nav-bar" aria-label="モバイルナビゲーション">
+      <button type="button" class="nav-btn is-active" data-view="stories">物語ライブラリ</button>
+      <button type="button" class="nav-btn" data-view="figures">神々・人物辞典</button>
+      <button type="button" class="nav-btn" data-view="compare">神話クロス比較</button>
+      <button type="button" class="nav-btn" data-view="guide">入門ガイド・クイズ</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ================= Hero Banner ================= -->
+    <section class="hero" aria-label="サイト紹介">
+      <div class="container">
+        <div class="hero-frame">
+          <img
+            src="assets/images/hero-archive.jpg"
+            alt="古代の書物と大理石の柱廊が海を望む古典的な書庫の絵画"
+            class="hero-bg"
+            width="1600"
+            height="900"
+          >
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <p class="hero-kicker">Sacred Texts &amp; Classical Mythologies</p>
+            <h1 class="hero-title">聖書と世界の神話を、<br>3分で本質から味わう書庫。</h1>
+            <p class="hero-lead">
+              旧約・新約聖書からギリシャ・北欧・エジプト・メソポタミア・ケルト・日本神話まで。
+              すべての物語に「30秒の要点」「起承転結の要約」「現代の言葉・美術への影響」を添えて整理しました。
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" id="hero-explore-btn">
+                物語をさがす
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn-secondary-hero" id="hero-guide-btn">
+                初心者おすすめ5選から読む
+              </button>
+            </div>
+            <div class="hero-stats" aria-label="収録ボリューム">
+              <div class="hero-stat"><strong id="stat-stories">30</strong>篇の要約物語</div>
+              <div class="hero-stat"><strong id="stat-realms">6</strong>つの聖典・神話体系</div>
+              <div class="hero-stat"><strong id="stat-figures">61</strong>名の神々・登場人物</div>
+              <div class="hero-stat"><strong>5</strong>大モチーフ横断比較</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Top Native PR Banner (hisator-notebook.com) ================= -->
+    <aside class="pr-strip" aria-label="スポンサー広告 HisatorNotebook" id="pr-banner-top">
+      <div class="container">
+        <div class="pr-strip-card">
+          <div class="pr-strip-left">
+            <span class="pr-badge">PR</span>
+            <div class="pr-strip-copy">
+              <span class="pr-strip-title">神話の家系図・聖書の読書メモを、マインドマップとノートで1つに整理</span>
+              <span class="pr-strip-desc">HisatorNotebook — マップ・ノート・PDF・Office・動画・AIを一つに統合（Windows / Android対応）</span>
+            </div>
+          </div>
+          <a
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="pr-cta"
+            id="pr-cta-top"
+          >
+            HisatorNotebookを見る
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= View 1: 物語ライブラリ ================= -->
+    <section class="view-panel is-active section-block" id="view-stories" aria-labelledby="stories-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Six Mythic &amp; Biblical Realms</p>
+            <h2 class="section-title" id="stories-heading">体系から選ぶ・物語ライブラリ</h2>
+            <p class="section-desc">気になる聖書や神話のカードをクリックして絞り込めます。全30篇に30秒要点と現代語源解説を収録。</p>
+          </div>
+        </div>
+
+        <!-- 6 Visual Category Cards -->
+        <div class="realm-grid" id="realm-grid" role="group" aria-label="聖書・神話の体系を選択"></div>
+
+        <!-- Search & Tag Filters -->
+        <div class="control-panel">
+          <div class="control-top">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <label for="story-search-input" class="sr-only">物語やキーワードを検索</label>
+              <input
+                type="search"
+                id="story-search-input"
+                class="search-input"
+                placeholder="物語・神様・慣用句で検索（例：ゼウス、方舟、パンドラ、目から鱗、ラグナロク…）"
+              >
+              <button type="button" class="search-clear" id="story-search-clear" aria-label="検索をクリア">×</button>
+            </div>
+            <div class="filter-toggle-group">
+              <button type="button" class="icon-btn" id="filter-bookmarks-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                しおりのみ (<span id="bookmark-count">0</span>)
+              </button>
+              <button type="button" class="icon-btn" id="filter-reset-btn">絞り込み解除</button>
+            </div>
+          </div>
+
+          <div class="pill-row" id="theme-tag-filters" aria-label="テーマタグで絞り込み">
+            <span class="pill-label">テーマ:</span>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <div id="story-results-count">全30篇を表示中</div>
+          <div id="active-filter-summary"></div>
+        </div>
+
+        <!-- Story Cards Grid -->
+        <div class="story-grid" id="story-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= View 2: 神々・登場人物辞典 ================= -->
+    <section class="view-panel section-block" id="view-figures" aria-labelledby="figures-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Pantheon &amp; Key Figures</p>
+            <h2 class="section-title" id="figures-heading">神々・登場人物辞典</h2>
+            <p class="section-desc">聖書と世界神話の主要キャラクターを一望。ギリシャ神話のローマ名対応（ゼウス＝ユピテル等）や象徴アイテム、登場物語への直結リンク付き。</p>
+          </div>
+        </div>
+
+        <div class="control-panel">
+          <div class="control-top">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <label for="figure-search-input" class="sr-only">神々や人物を検索</label>
+              <input
+                type="search"
+                id="figure-search-input"
+                class="search-input"
+                placeholder="神・人物名・別名・象徴で検索（例：ユピテル、雷槌、モーセ、アヌビス、アマテラス…）"
+              >
+            </div>
+          </div>
+          <div class="pill-row" id="figure-category-filters" aria-label="体系で人物を絞り込み">
+            <span class="pill-label">体系:</span>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <div id="figure-results-count"></div>
+        </div>
+
+        <div class="figures-grid" id="figures-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= View 3: 神話クロス比較 ================= -->
+    <section class="view-panel section-block" id="view-compare" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Comparative Mythology Matrix</p>
+            <h2 class="section-title" id="compare-heading">神話クロス比較 — 文明を超える共通モチーフ</h2>
+            <p class="section-desc">「大洪水」「冥界での禁忌」「世界の終末」など、時代も地域も離れた聖書と神話が驚くほど響き合うポイントを横並びで比較できます。</p>
+          </div>
+        </div>
+
+        <div class="motif-tabs" id="motif-tabs" role="tablist" aria-label="比較テーマ選択"></div>
+        <div id="motif-content" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= View 4: 入門ガイド・タイムライン・クイズ ================= -->
+    <section class="view-panel section-block" id="view-guide" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Curated Guide, Timelines &amp; Quiz</p>
+            <h2 class="section-title" id="guide-heading">入門ガイド・大きな流れ・教養クイズ</h2>
+            <p class="section-desc">「どこから読めばいい？」を解決するおすすめ5篇、全体の時代年表、日常に潜む語源リスト、そして知識確認ミニクイズ。</p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-panel">
+            <h3>まずはここから！必読おすすめ5篇</h3>
+            <p class="guide-panel-sub">聖書と世界神話の「骨格」が最速で掴める定番エピソードです。</p>
+            <div class="starter-list" id="starter-list"></div>
+          </div>
+
+          <div class="guide-panel">
+            <h3>ざっくり全体タイムライン</h3>
+            <p class="guide-panel-sub">物語の前後関係をひと目で把握できます。</p>
+            <div class="pill-row" style="margin-bottom: 18px;">
+              <button type="button" class="filter-chip is-active" data-timeline="bible" id="tl-btn-bible">旧約→新約聖書の流れ</button>
+              <button type="button" class="filter-chip" data-timeline="greek" id="tl-btn-greek">ギリシャ神話の4時代</button>
+            </div>
+            <div class="timeline-list" id="timeline-list"></div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 12px;">
+          <div>
+            <p class="section-eyebrow">Living Legacy</p>
+            <h3 class="section-title">日常で使われている聖書・神話由来の言葉</h3>
+          </div>
+        </div>
+        <div class="idioms-grid" id="idioms-grid"></div>
+
+        <div class="section-header" style="margin-top: 16px;">
+          <div>
+            <p class="section-eyebrow">Knowledge Check</p>
+            <h3 class="section-title">聖書・神話 教養ミニクイズ（全8問）</h3>
+          </div>
+        </div>
+        <div class="quiz-box" id="quiz-box"></div>
+      </div>
+    </section>
+
+    <!-- ================= Mid-Page Featured Ad Banner (hisator-notebook.com) ================= -->
+    <aside class="pr-feature-section" aria-label="スポンサー特集 HisatorNotebook" id="pr-banner-mid">
+      <div class="container">
+        <div class="pr-feature-card">
+          <div class="pr-feature-media">
+            <img
+              src="assets/images/ad-hisator.jpg"
+              alt="ノートパソコンとスマートフォン上でマインドマップと読書ノートを整理するワークスペースのイメージ"
+              width="1200"
+              height="675"
+              loading="lazy"
+            >
+          </div>
+          <div class="pr-feature-body">
+            <div class="pr-feature-head">
+              <span class="pr-badge">SPONSORED / PR</span>
+              <span class="pr-feature-domain">hisator-notebook.com</span>
+            </div>
+            <h2 class="pr-feature-title">HisatorNotebook<br>マップもノートも動画も 1 つに</h2>
+            <p class="pr-feature-text">
+              ギリシャ神話の複雑な家系図や、聖書の章ごとの気づき・考察をすっきり構造化。
+              マインドマップ、自由ノート、PDF書き込み、Office・Markdown編集、広告なし動画学習、3大AI（ChatGPT・Gemini・Claude）連携まで一つのワークスペースで完結します。
+            </p>
+            <div class="pr-feature-tags" aria-label="主な特徴">
+              <span class="pr-feature-tag">階層マインドマップ</span>
+              <span class="pr-feature-tag">2分割・4画面分割</span>
+              <span class="pr-feature-tag">PDF直接書き込み</span>
+              <span class="pr-feature-tag">3大AI連携</span>
+              <span class="pr-feature-tag">マウスジェスチャー</span>
+            </div>
+            <div class="pr-feature-actions">
+              <a
+                href="https://hisator-notebook.com/"
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="pr-cta"
+                id="pr-cta-mid"
+              >
+                公式サイトで詳細を見る
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <span class="pr-platform-note">Windows 10/11 ・ Android 8.0以上対応</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ================= Story Reader Modal ================= -->
+  <div class="modal-backdrop" id="reader-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-modal-title">
+    <article class="reader-modal" id="reader-modal">
+      <div class="reader-banner">
+        <img src="assets/images/hero-archive.jpg" alt="" id="reader-banner-img">
+        <div class="reader-banner-scrim" aria-hidden="true"></div>
+        <button type="button" class="reader-close" id="reader-close-btn" aria-label="記事を閉じる">×</button>
+        <div class="reader-banner-text">
+          <div class="reader-cat" id="reader-cat"></div>
+          <h2 class="reader-title" id="reader-modal-title"></h2>
+          <p class="reader-subtitle" id="reader-subtitle"></p>
+        </div>
+      </div>
+
+      <div class="reader-body" id="reader-body"></div>
+    </article>
+  </div>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+            <span class="brand-text">
+              <span class="brand-title">神話と聖書の書庫</span>
+              <span class="brand-subtitle">Myth &amp; Bible Compendium</span>
+            </span>
+          </div>
+          <p class="footer-brand-desc">
+            旧約・新約聖書およびギリシャ・北欧・エジプト・メソポタミア・ケルト・日本の主要神話を、教養・文学・美術の入口としてわかりやすく要約したアーカイブサイトです。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">コンテンツ案内</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-view="stories">物語ライブラリ（全30篇）</button></li>
+            <li><button type="button" data-footer-view="figures">神々・登場人物辞典</button></li>
+            <li><button type="button" data-footer-view="compare">神話クロス比較マトリクス</button></li>
+            <li><button type="button" data-footer-view="guide">入門ガイド・タイムライン・クイズ</button></li>
+          </ul>
+        </div>
+
+        <aside class="footer-pr-box" id="pr-banner-footer" aria-label="スポンサーリンク HisatorNotebook">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pr-badge">PR</span>
+            <strong style="font-family:var(--font-serif);font-size:0.95rem;">HisatorNotebook</strong>
+          </div>
+          <p>
+            マインドマップ・自由ノート・PDF・Office・動画・AIを一つにまとめたオールインワン・ワークスペース。読書や歴史・神話の知識整理に。
+          </p>
+          <a
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="read-more-link"
+            id="pr-cta-footer"
+          >
+            hisator-notebook.com へ →
+          </a>
+        </aside>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 神話と聖書の書庫 (Myth &amp; Bible Compendium)</span>
+        <span>
+          ※各聖典・神話には複数の伝承・解釈が存在します。本サイトは代表的な古典・通説に基づく教養要約です。
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/stories.js"></script>
+  <script src="data/reference.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
