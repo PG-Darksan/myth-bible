@@ -2,7 +2,7 @@
 
 旧約聖書・新約聖書・ギリシャ神話・北欧神話・エジプト神話・メソポタミア・ケルト・日本神話（古事記）の主要エピソード・登場人物・共通モチーフをわかりやすく要約した静的Webサイトです。
 
-- **公開URL (GitHub Pages)**: https://pg-darksan.github.io/myth-bible/
+- **公開URL**: https://myth-bible.hisator-notebook.com/
 - **スポンサー**: [HisatorNotebook (hisator-notebook.com)](https://hisator-notebook.com/)
 
 ## 主な収録コンテンツ・機能

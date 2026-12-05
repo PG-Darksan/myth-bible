@@ -18,9 +18,11 @@
     theme: 'myth_bible_theme',
     fontSize: 'myth_bible_font_size',
     bookmarks: 'myth_bible_bookmarks',
-    read: 'myth_bible_read'
+    read: 'myth_bible_read',
+    prNextAt: 'myth_bible_pr_next_at'
   };
 
+  const PR_MODAL_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
   const THEME_TAGS = ['すべて', '創世', '洪水', '英雄', '冥界', '愛と悲劇', '終末', '知恵', '現代語源'];
 
   const state = {
@@ -34,6 +36,9 @@
     activeMotif: MOTIFS[0] ? MOTIFS[0].id : '',
     activeTimeline: 'bible',
     currentStoryId: null,
+    prModalOpen: false,
+    prTimerId: null,
+    prNextAt: null,
     bookmarks: loadSet(STORAGE_KEYS.bookmarks),
     readStories: loadSet(STORAGE_KEYS.read),
     quizIndex: 0,
@@ -153,7 +158,9 @@
     if (scrollToMain) {
       const target = document.getElementById('view-' + viewName);
       if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 82;
+        const header = document.getElementById('site-header');
+        const offset = header ? header.offsetHeight + 14 : 112;
+        const y = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }
@@ -522,26 +529,6 @@
         ` : ''}
       </div>
 
-      <!-- Inline Article PR Banner (hisator-notebook.com) -->
-      <aside class="pr-inline-card" aria-label="スポンサー広告 HisatorNotebook">
-        <div class="pr-inline-content">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="pr-badge">PR</span>
-            <span style="font-size:0.78rem;color:var(--text-muted);">hisator-notebook.com</span>
-          </div>
-          <p class="pr-inline-title">「${escapeHtml(story.title)}」の人物相関や気づきをマインドマップで整理</p>
-          <p class="pr-inline-desc">HisatorNotebook なら階層マインドマップ・自由ノート・PDF・AI連携を1つの画面で直感的にまとめられます（Windows / Android対応）。</p>
-        </div>
-        <a
-          href="https://hisator-notebook.com/"
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          class="pr-cta"
-        >
-          公式サイトを見る →
-        </a>
-      </aside>
-
       <div class="reader-nav-footer">
         <div>
           ${prevStory ? `<button type="button" class="icon-btn" data-jump-story="${escapeHtml(prevStory.id)}">← ${escapeHtml(prevStory.title)}</button>` : ''}
@@ -596,7 +583,9 @@
   function closeStoryModal(updateHash = true) {
     const backdrop = document.getElementById('reader-modal-backdrop');
     if (backdrop) backdrop.classList.remove('is-open');
-    document.body.style.overflow = '';
+    if (!state.prModalOpen) {
+      document.body.style.overflow = '';
+    }
     state.currentStoryId = null;
 
     if (updateHash && window.location.hash.startsWith('#story/')) {
@@ -1027,13 +1016,132 @@
         if (e.target === backdrop) closeStoryModal(true);
       });
     }
+
+    // Periodic Center PR Modal close handlers
+    const prCloseBtn = document.getElementById('pr-modal-close-btn');
+    const prDismissBtn = document.getElementById('pr-modal-dismiss-btn');
+    const prBackdrop = document.getElementById('pr-modal-backdrop');
+    if (prCloseBtn) prCloseBtn.addEventListener('click', closePrModal);
+    if (prDismissBtn) prDismissBtn.addEventListener('click', closePrModal);
+    if (prBackdrop) {
+      prBackdrop.addEventListener('click', (e) => {
+        if (e.target === prBackdrop) closePrModal();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.currentStoryId) {
+      if (e.key !== 'Escape') return;
+      if (state.prModalOpen) {
+        closePrModal();
+      } else if (state.currentStoryId) {
         closeStoryModal(true);
       }
     });
 
     window.addEventListener('hashchange', handleHash);
+  }
+
+  /* ---------- Periodic Center PR Modal (Every 30 Minutes) ---------- */
+  function getStoredPrNextAt() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.prNextAt);
+      const val = Number(raw);
+      return Number.isFinite(val) && val > 0 ? val : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function savePrNextAt(timestamp) {
+    state.prNextAt = timestamp;
+    try {
+      localStorage.setItem(STORAGE_KEYS.prNextAt, String(timestamp));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
+
+  function scheduleNextPrModal(targetTimestamp) {
+    if (state.prTimerId !== null) {
+      window.clearTimeout(state.prTimerId);
+      state.prTimerId = null;
+    }
+    state.prNextAt = targetTimestamp;
+    const delay = Math.max(0, targetTimestamp - Date.now());
+    state.prTimerId = window.setTimeout(() => {
+      state.prTimerId = null;
+      openPrModal();
+    }, delay);
+  }
+
+  function openPrModal() {
+    if (state.prModalOpen) return;
+    const backdrop = document.getElementById('pr-modal-backdrop');
+    if (!backdrop) return;
+
+    if (state.prTimerId !== null) {
+      window.clearTimeout(state.prTimerId);
+      state.prTimerId = null;
+    }
+
+    state.prModalOpen = true;
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    // Advance next timestamp while open so other tabs or refreshes won't immediately re-trigger
+    savePrNextAt(Date.now() + PR_MODAL_INTERVAL_MS);
+  }
+
+  function closePrModal() {
+    if (!state.prModalOpen) return;
+    const backdrop = document.getElementById('pr-modal-backdrop');
+    if (backdrop) {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    state.prModalOpen = false;
+
+    if (!state.currentStoryId) {
+      document.body.style.overflow = '';
+    }
+
+    const nextAt = Date.now() + PR_MODAL_INTERVAL_MS;
+    savePrNextAt(nextAt);
+    scheduleNextPrModal(nextAt);
+  }
+
+  function initPrModalScheduler() {
+    const now = Date.now();
+    const savedNextAt = getStoredPrNextAt();
+
+    if (!savedNextAt) {
+      const nextAt = now + PR_MODAL_INTERVAL_MS;
+      savePrNextAt(nextAt);
+      scheduleNextPrModal(nextAt);
+    } else if (savedNextAt <= now) {
+      scheduleNextPrModal(now + 1200);
+    } else {
+      scheduleNextPrModal(savedNextAt);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || state.prModalOpen) return;
+      const nextAt = getStoredPrNextAt() || state.prNextAt;
+      if (nextAt && nextAt <= Date.now()) {
+        openPrModal();
+      } else if (nextAt) {
+        scheduleNextPrModal(nextAt);
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STORAGE_KEYS.prNextAt || state.prModalOpen) return;
+      const nextAt = getStoredPrNextAt();
+      if (nextAt && nextAt > Date.now()) {
+        scheduleNextPrModal(nextAt);
+      }
+    });
   }
 
   /* ---------- Init ---------- */
@@ -1053,6 +1161,7 @@
     renderQuiz();
     bindEvents();
     handleHash();
+    initPrModalScheduler();
   }
 
   if (document.readyState === 'loading') {

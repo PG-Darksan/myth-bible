@@ -499,34 +499,69 @@ button {
 
 /* ==========================================================================
    Sponsored / PR Advertising Components (hisator-notebook.com)
+   Placement: Header Bar + Periodic 30-Minute Center Modal Only
    ========================================================================== */
-.pr-strip {
-  margin: 0 0 32px;
+.header-pr-bar {
+  background: var(--ad-bg);
+  border-bottom: 1px solid var(--ad-border);
 }
 
-.pr-strip-card {
+.header-pr-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 16px 22px;
-  background: var(--ad-bg);
-  border: 1px solid var(--ad-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  gap: 14px;
+  min-height: 38px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.header-pr-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.header-pr-text {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-pr-text strong {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.header-pr-sep {
+  margin: 0 5px;
+  color: var(--text-muted);
+}
+
+.header-pr-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: var(--ad-cta-bg);
+  color: var(--text-inverse);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: var(--transition);
 }
 
-.pr-strip-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-gold);
-}
-
-.pr-strip-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
+.header-pr-cta:hover {
+  background: var(--ad-cta-hover);
+  transform: translateY(-1px);
 }
 
 .pr-badge {
@@ -544,34 +579,16 @@ button {
   flex-shrink: 0;
 }
 
-.pr-strip-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.pr-strip-title {
-  font-family: var(--font-serif);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.pr-strip-desc {
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-}
-
 .pr-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 10px 18px;
   background: var(--ad-cta-bg);
   color: var(--text-inverse);
   border-radius: var(--radius-sm);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
@@ -583,81 +600,11 @@ button {
   transform: translateY(-1px);
 }
 
-/* Feature Mid-Page Sponsor Banner */
-.pr-feature-section {
-  margin: 56px 0;
-}
-
-.pr-feature-card {
-  display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: 0;
-  background: var(--ad-bg);
-  border: 1px solid var(--ad-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.pr-feature-media {
-  position: relative;
-  min-height: 280px;
-  overflow: hidden;
-}
-
-.pr-feature-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.pr-feature-card:hover .pr-feature-media img {
-  transform: scale(1.03);
-}
-
-.pr-feature-body {
-  padding: 34px 36px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-}
-
-.pr-feature-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.pr-feature-domain {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-}
-
-.pr-feature-title {
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
-  line-height: 1.42;
-  margin: 0;
-  color: var(--text-primary);
-  word-break: auto-phrase;
-}
-
-.pr-feature-text {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin: 0;
-  line-height: 1.78;
-}
-
 .pr-feature-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin: 2px 0 6px;
+  margin: 2px 0 4px;
 }
 
 .pr-feature-tag {
@@ -669,49 +616,149 @@ button {
   color: var(--text-secondary);
 }
 
-.pr-feature-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
 .pr-platform-note {
   font-size: 0.78rem;
   color: var(--text-muted);
 }
 
-/* Inline Article Sponsor Card (Inside Reader Modal) */
-.pr-inline-card {
-  margin-top: 32px;
-  padding: 20px 22px;
+/* Periodic Center PR Modal (Every 30 Minutes) */
+.pr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(16, 13, 10, 0.74);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.pr-modal-backdrop.is-open {
+  display: flex;
+}
+
+.pr-modal {
+  width: 100%;
+  max-width: 560px;
   background: var(--ad-bg);
-  border: 1px solid var(--ad-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin: auto;
+  animation: prModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes prModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pr-modal-media {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.pr-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.86);
+}
+
+.pr-modal-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 13, 10, 0.25) 0%, rgba(16, 13, 10, 0.72) 100%);
+}
+
+.pr-modal-media-badge {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.pr-inline-content {
+.pr-modal-media-badge .pr-badge {
+  background: rgba(16, 13, 10, 0.72);
+  color: #ebd097;
+  border-color: rgba(235, 208, 151, 0.45);
+}
+
+.pr-modal-domain {
+  font-size: 0.78rem;
+  color: rgba(250, 245, 234, 0.88);
+  letter-spacing: 0.04em;
+}
+
+.pr-modal-body {
+  padding: 24px 28px 26px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
 }
 
-.pr-inline-title {
+.pr-modal-title {
   font-family: var(--font-serif);
-  font-size: 1.02rem;
-  font-weight: 700;
+  font-size: 1.36rem;
+  line-height: 1.4;
   margin: 0;
+  color: var(--text-primary);
+  word-break: auto-phrase;
 }
 
-.pr-inline-desc {
-  font-size: 0.84rem;
+.pr-modal-text {
+  font-size: 0.88rem;
   color: var(--text-secondary);
   margin: 0;
-  line-height: 1.65;
+  line-height: 1.75;
+}
+
+.pr-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pr-modal-dismiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.pr-modal-dismiss-btn:hover {
+  border-color: var(--border-gold);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.pr-modal-footnote {
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -1818,7 +1865,7 @@ button {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.1fr;
+  grid-template-columns: 1.6fr 1fr;
   gap: 32px;
   margin-bottom: 28px;
 }
@@ -1864,23 +1911,6 @@ button {
   color: var(--accent-gold);
 }
 
-.footer-pr-box {
-  background: var(--bg-surface);
-  border: 1px solid var(--ad-border);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-pr-box p {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
 .footer-bottom {
   padding-top: 18px;
   border-top: 1px solid var(--border-subtle);
@@ -1915,17 +1945,32 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .pr-feature-card,
   .guide-grid {
     grid-template-columns: 1fr;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
   }
 }
 
 @media (max-width: 780px) {
+  .header-pr-inner {
+    gap: 8px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .header-pr-sep,
+  .header-pr-desc {
+    display: none;
+  }
+
+  .header-pr-cta {
+    padding: 4px 10px;
+    font-size: 0.74rem;
+  }
+
   .main-nav {
     display: none;
   }
@@ -1950,13 +1995,21 @@ button {
     padding: 28px 22px;
   }
 
-  .pr-strip-card,
-  .pr-inline-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .pr-modal-media {
+    height: 165px;
   }
 
-  .pr-cta {
+  .pr-modal-body {
+    padding: 20px 20px 22px;
+  }
+
+  .pr-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pr-cta,
+  .pr-modal-dismiss-btn {
     width: 100%;
     justify-content: center;
   }
@@ -1979,10 +2032,6 @@ button {
     left: 20px;
     right: 20px;
     bottom: 16px;
-  }
-
-  .pr-feature-body {
-    padding: 24px 22px;
   }
 
   .section-header {
