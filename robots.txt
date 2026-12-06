@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://myth-bible.hisator-notebook.com/sitemap.xml
