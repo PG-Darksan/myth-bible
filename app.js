@@ -282,9 +282,9 @@
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <p style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 8px;">条件に一致する物語が見つかりませんでした。</p>
-          <p style="font-size:0.86rem;margin:0 0 16px;">検索キーワードを変えるか、絞り込みを解除してお試しください。</p>
-          <button type="button" class="icon-btn" id="empty-reset-btn">すべての物語を表示する</button>
+          <p style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 8px;">該当する物語がない</p>
+          <p style="font-size:0.86rem;margin:0 0 16px;">キーワードを変えるか、絞り込みを解除</p>
+          <button type="button" class="icon-btn" id="empty-reset-btn">すべて表示</button>
         </div>
       `;
       const resetBtn = document.getElementById('empty-reset-btn');
@@ -513,7 +513,7 @@
 
         ${relatedStories.length ? `
           <div class="reader-links-group">
-            <h5>あわせて読みたい・他の神話とのつながり</h5>
+            <h5>関連・他の神話とのつながり</h5>
             <div class="reader-chip-list">
               ${relatedStories.map((rs) => {
                 const rc = getCategory(rs.category);
@@ -546,7 +546,7 @@
         const shareUrl = `${window.location.origin}${window.location.pathname}#story/${story.id}`;
         try {
           await navigator.clipboard.writeText(shareUrl);
-          copyBtn.textContent = 'コピーしました！';
+          copyBtn.textContent = 'コピーした';
           setTimeout(() => { copyBtn.textContent = 'リンクをコピー'; }, 1800);
         } catch {
           copyBtn.textContent = shareUrl;
@@ -626,7 +626,7 @@
     }
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">該当する神・人物が見つかりませんでした。</div>`;
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">該当する神・人物がいない</div>`;
       return;
     }
 
@@ -801,9 +801,9 @@
         <div class="quiz-progress">QUIZ COMPLETE</div>
         <h4 class="quiz-question">結果：${QUIZ.length}問中 ${state.quizScore}問正解（${pct}%） — 称号「${rank}」</h4>
         <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 18px;">
-          気になったエピソードは「物語ライブラリ」や「神話クロス比較」でさらに深掘りできます。
+          気になった話は「物語ライブラリ」「神話クロス比較」で深掘りできる
         </p>
-        <button type="button" class="btn-primary" id="quiz-restart-btn">もう一度チャレンジする</button>
+        <button type="button" class="btn-primary" id="quiz-restart-btn">もう一度</button>
       `;
       document.getElementById('quiz-restart-btn').addEventListener('click', () => {
         state.quizIndex = 0;
